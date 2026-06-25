@@ -1,0 +1,236 @@
+# AI Resume Analyzer Workflow
+
+## Workflow Overview
+
+The application follows a simple request-response architecture.
+
+No database is involved.
+
+All processing occurs during runtime.
+
+---
+
+## Step 1: User Uploads Data
+
+### Inputs
+
+Resume (PDF)
+
+Job Description (Text)
+
+Frontend sends:
+
+{
+"resume": "resume.pdf",
+"job_description": "Software Engineer role..."
+}
+
+to the backend API.
+
+---
+
+## Step 2: Backend Receives Request
+
+FastAPI endpoint receives:
+
+* Uploaded PDF file
+* Job description text
+
+Example Endpoint:
+
+POST /analyze
+
+---
+
+## Step 3: Resume Text Extraction
+
+Backend extracts textual content from the PDF.
+
+Process:
+
+PDF File
+↓
+PDF Parser
+↓
+Raw Resume Text
+
+Example Libraries:
+
+* PyMuPDF
+* pdfplumber
+
+Output:
+
+"John Doe
+Software Engineer
+Skills: Python, React, SQL..."
+
+---
+
+## Step 4: Prompt Construction
+
+The backend creates a structured prompt.
+
+Inputs:
+
+* Resume Text
+* Job Description
+
+Prompt Template:
+
+You are a senior recruiter.
+
+Compare the candidate resume with the provided job description.
+
+Analyze:
+
+1. Match Score
+2. Strengths
+3. Weaknesses
+4. Missing Skills
+5. Improvement Suggestions
+
+Resume:
+{resume_text}
+
+Job Description:
+{job_description}
+
+Return JSON format only.
+
+---
+
+## Step 5: LLM Processing
+
+Prompt is sent to:
+
+* Mistral
+  or
+* GPT
+  or
+* Gemini
+
+The model performs semantic comparison between:
+
+Resume Content
+VS
+Job Description
+
+and generates recruiter-style feedback.
+
+---
+
+## Step 6: Structured Response Generation
+
+Expected JSON:
+
+{
+"match_score": 82,
+"summary": "...",
+"strengths": [],
+"weaknesses": [],
+"missing_skills": [],
+"suggestions": []
+}
+
+---
+
+## Step 7: Backend Validation
+
+Backend validates:
+
+* JSON structure
+* Missing fields
+* Response consistency
+
+If valid:
+
+Return to frontend.
+
+Otherwise:
+
+Retry or return error.
+
+---
+
+## Step 8: Frontend Dashboard
+
+Frontend receives analysis report.
+
+Displays:
+
+Match Score
+Strengths
+Weaknesses
+Missing Skills
+Suggestions
+
+Example Dashboard:
+
+---
+
+Match Score: 82%
+
+Strengths:
+✓ Strong React Experience
+✓ Multiple Projects
+
+Weaknesses:
+✗ No Internship Experience
+
+Missing Skills:
+✗ AWS
+✗ Docker
+
+Suggestions:
+✓ Add quantified achievements
+✓ Add deployment projects
+
+---
+
+---
+
+## Complete Flow Diagram
+
+User
+↓
+Frontend (React)
+↓
+Upload Resume + Job Description
+↓
+FastAPI Backend
+↓
+Extract Text from Resume PDF
+↓
+Build LLM Prompt
+↓
+Send Prompt to Mistral/GPT/Gemini
+↓
+Receive Analysis JSON
+↓
+Validate Response
+↓
+Return Response
+↓
+Frontend Dashboard
+↓
+User Views Analysis
+
+---
+
+## Architecture Philosophy
+
+This project intentionally avoids:
+
+* Databases
+* User Authentication
+* Hardcoded Skill Matching
+* Rule-Based ATS Systems
+
+Instead, it relies on:
+
+* Semantic Understanding
+* Contextual Analysis
+* LLM Reasoning
+
+to provide intelligent recruiter-style resume evaluation.

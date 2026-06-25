@@ -1,0 +1,218 @@
+# AI Resume Analyzer using LLM
+
+## Project Overview
+
+### Project Title
+
+AI Resume Analyzer using Large Language Models (LLMs)
+
+### Project Description
+
+AI Resume Analyzer is a web-based application that evaluates a candidate's resume against a specific job description using a Large Language Model (LLM).
+
+The system allows users to upload a resume and provide a job description. The backend extracts textual content from the uploaded resume, sends both the resume content and job description to an LLM, and generates an intelligent analysis report.
+
+Unlike traditional ATS systems that rely on predefined keyword matching or hardcoded skill databases, this application leverages the contextual understanding capabilities of modern LLMs such as Mistral, Gemini, GPT, or Claude to provide recruiter-style feedback.
+
+The goal is to help students, fresh graduates, and job seekers understand how well their resume aligns with a target role and identify areas for improvement.
+
+---
+
+## Problem Statement
+
+Many job applicants receive rejections without understanding the reasons behind them.
+
+Traditional ATS checkers often:
+
+* Depend on hardcoded skill lists
+* Fail to understand context
+* Produce inaccurate results
+* Require constant maintenance
+
+This project solves the problem by using an LLM to compare resumes and job descriptions semantically and provide human-like feedback.
+
+---
+
+## Objectives
+
+* Upload and analyze resumes
+* Extract text from PDF resumes
+* Compare resumes against job descriptions
+* Identify strengths and weaknesses
+* Detect missing qualifications and skills
+* Generate actionable recommendations
+* Produce an overall match score
+
+---
+
+## Scope
+
+### Included Features
+
+* Resume Upload (PDF)
+* Job Description Input
+* Resume Text Extraction
+* LLM-Based Analysis
+* Match Score Generation
+* Missing Skills Detection
+* Strengths & Weaknesses Identification
+* Improvement Suggestions
+* Structured Result Dashboard
+
+### Excluded Features (Future Versions)
+
+* User Authentication
+* Resume Storage
+* Historical Reports
+* Cover Letter Generation
+* Interview Preparation
+* Database Integration
+
+---
+
+## Target Users
+
+* University Students
+* Fresh Graduates
+* Software Engineers
+* Job Seekers
+* Career Counselors
+* Recruiters
+
+---
+
+## Technology Stack
+
+### Frontend
+
+* React.js
+* Tailwind CSS
+* Axios
+
+### Backend
+
+* FastAPI
+* Python
+
+### PDF Processing
+
+* PyMuPDF
+  or
+* pdfplumber
+
+### AI Layer
+
+* Mistral AI API
+  or
+* OpenAI GPT
+  or
+* Google Gemini
+
+### Database
+
+None (MVP Version)
+
+---
+
+## System Architecture
+
+Frontend
+↓
+Upload Resume + Job Description
+↓
+Backend API
+↓
+Extract Text from PDF
+↓
+Prepare Prompt
+↓
+Send Resume + Job Description to LLM
+↓
+Receive Structured Analysis
+↓
+Return JSON Response
+↓
+Frontend Dashboard
+
+---
+
+## Expected Output
+
+The system generates:
+
+* Match Score
+* Resume Summary
+* Strengths
+* Weaknesses
+* Missing Skills
+* Improvement Suggestions
+
+Example:
+
+Match Score: 82%
+
+Strengths:
+
+* Strong MERN Stack experience
+* Multiple academic projects
+
+Weaknesses:
+
+* No internship experience
+* Missing cloud technologies
+
+Missing Skills:
+
+* AWS
+* Docker
+* CI/CD
+
+Suggestions:
+
+* Add measurable achievements
+* Include deployment experience
+
+---
+
+## Benefits
+
+### For Students
+
+* Understand resume quality
+* Improve chances of interviews
+* Learn missing industry skills
+
+### For Recruiters
+
+* Quick candidate screening
+* Faster resume evaluation
+
+### For Developers
+
+* Demonstrates practical AI integration
+* Showcases LLM application development
+* Strong portfolio project
+
+---
+
+## Success Criteria
+
+The project will be considered successful if:
+
+* Resume text is extracted correctly
+* LLM generates meaningful feedback
+* Analysis completes within a few seconds
+* Results are presented clearly to users
+* The system works without hardcoded skill matching
+
+---
+
+## Future Enhancements
+
+* Resume vs Multiple Job Descriptions
+* Cover Letter Generator
+* LinkedIn Profile Analysis
+* Interview Question Generator
+* RAG-Based Career Guidance
+* Resume Improvement Assistant
+* Export Report as PDF
